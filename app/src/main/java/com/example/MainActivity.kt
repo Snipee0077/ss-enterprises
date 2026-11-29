@@ -46,7 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 
-private const val STORE_URL = "https://ss-enterprises-hooi.onrender.com/"
+private val STORE_URL = BuildConfig.START_URL
+private val IS_ADMIN_APP = BuildConfig.IS_ADMIN_APP
 
 class MainActivity : ComponentActivity() {
   private var webViewRef: WebView? = null
@@ -164,8 +165,12 @@ fun SSEnterprisesApp(
                   return true
                 }
 
-                // Keep store and Razorpay inside WebView
+                // Keep store and Razorpay inside WebView, but block /admin in Customer App
                 if (host.contains("ss-enterprises-hooi.onrender.com") || host.contains("razorpay.com")) {
+                  if (!IS_ADMIN_APP && (uri.path?.startsWith("/admin") == true)) {
+                    view?.loadUrl(STORE_URL)
+                    return true
+                  }
                   return false
                 }
 

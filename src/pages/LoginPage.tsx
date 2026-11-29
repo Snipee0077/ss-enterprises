@@ -96,7 +96,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialMode = 'login' }) =
       signupName.trim(),
       signupEmail.trim(),
       signupPassword,
-      signupPhone.trim() || '+91 8285175906'
+      signupPhone.trim() || ''
     );
     if (success) {
       navigate('/account');
@@ -131,10 +131,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialMode = 'login' }) =
     } else {
       setSignupName('Priya Patel');
       setSignupEmail('priya.patel@example.com');
-      setSignupPhone('+91 8285175906');
+      setSignupPhone('+91 9876543210');
       setSignupPassword('DemoPass2026!');
       setSignupConfirmPassword('DemoPass2026!');
-      const ok = await customerSignup('Priya Patel', 'priya.patel@example.com', 'DemoPass2026!', '+91 8285175906');
+      const ok = await customerSignup('Priya Patel', 'priya.patel@example.com', 'DemoPass2026!', '+91 9876543210');
       if (ok) navigate('/account');
     }
   };
@@ -474,7 +474,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ initialMode = 'login' }) =
                         type="tel"
                         value={signupPhone}
                         onChange={(e) => setSignupPhone(e.target.value)}
-                        placeholder="+91 8285175906"
+                        placeholder="+91 98765 43210"
                         className="w-full px-4 py-2.5 bg-ivory border border-champagne/70 rounded-xl text-charcoal placeholder:text-charcoal-soft/70 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold transition-all text-xs"
                       />
                     </div>

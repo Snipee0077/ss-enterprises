@@ -76,8 +76,8 @@ export const CheckoutPage: React.FC = () => {
     user?.addresses.find((a) => a.id === selectedAddressId) ||
     user?.addresses[0] || {
       id: 'addr_fallback',
-      fullName: 'Rahul Sharma',
-      phone: '+91 8285175906',
+      fullName: 'Guest Customer',
+      phone: '',
       streetAddress: 'Flat 402, DLF Phase 5, Golf Course Road',
       city: 'Gurugram',
       state: 'Haryana',
@@ -418,7 +418,7 @@ export const CheckoutPage: React.FC = () => {
                       required
                       value={newAddr.phone}
                       onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                      placeholder="e.g. 8285175906"
+                      placeholder="e.g. 9876543210"
                       className="w-full px-3 py-2 bg-ivory border border-champagne/50 rounded-xl text-xs text-charcoal"
                     />
                   </div>

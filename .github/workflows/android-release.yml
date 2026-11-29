@@ -1,4 +1,4 @@
-name: Build Android APK & Play Store AAB
+name: Build Customer & Admin Android APKs
 
 on:
   push:
@@ -29,29 +29,23 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Build Debug APK (for direct phone install)
+      - name: Generate debug keystore
         run: |
           if [ ! -f debug.keystore ]; then
             keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
-          gradle assembleDebug --no-daemon
 
-      - name: Build Release AAB (if signing secret configured)
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
-            export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
-            gradle bundleRelease --no-daemon
-          else
-            echo "Signing keystore secret not set; skipping signed Play Store AAB."
-          fi
+      - name: Build Customer & Admin APKs
+        run: gradle assembleCustomerDebug assembleAdminDebug --no-daemon
 
-      - name: Upload APK Artifact
+      - name: Upload Customer APK (SS-Enterprises)
         uses: actions/upload-artifact@v4
         with:
-          name: ss-enterprises-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: ss-enterprises-customer-apk
+          path: app/build/outputs/apk/customer/debug/*.apk
+
+      - name: Upload Admin APK (SS-Enterprises Admin)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss-enterprises-admin-apk
+          path: app/build/outputs/apk/admin/debug/*.apk

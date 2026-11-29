@@ -22,6 +22,24 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
+  flavorDimensions += "edition"
+  productFlavors {
+    create("customer") {
+      dimension = "edition"
+      applicationId = "com.ssenterprises.app"
+      resValue("string", "app_name", "SS-Enterprises: your one stop shop")
+      buildConfigField("String", "START_URL", "\"https://ss-enterprises-hooi.onrender.com/\"")
+      buildConfigField("boolean", "IS_ADMIN_APP", "false")
+    }
+    create("admin") {
+      dimension = "edition"
+      applicationId = "com.ssenterprises.admin"
+      resValue("string", "app_name", "SS-Enterprises Admin")
+      buildConfigField("String", "START_URL", "\"https://ss-enterprises-hooi.onrender.com/admin\"")
+      buildConfigField("boolean", "IS_ADMIN_APP", "true")
+    }
+  }
+
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
   // and updating Android apps in AI Studio.
   signingConfigs {
