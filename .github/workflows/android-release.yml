@@ -32,29 +32,22 @@ jobs:
       - name: Build Debug APK (for direct phone install)
         run: gradle assembleDebug --no-daemon
 
-      - name: Build Release AAB (for Google Play Store)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Build Release AAB (if signing secret configured)
         env:
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
-          gradle bundleRelease --no-daemon
-
-      - name: Build Unsigned Release AAB (if signing secret not set)
-        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
-        run: gradle assembleRelease --no-daemon || true
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
+            gradle bundleRelease --no-daemon
+          else
+            echo "Signing keystore secret not set; skipping signed Play Store AAB."
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ss-enterprises-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-
-      - name: Upload Play Store AAB Artifact
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ss-enterprises-playstore-aab
-          path: app/build/outputs/bundle/release/*.aab
