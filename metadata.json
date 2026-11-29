@@ -1,0 +1,6 @@
+{
+  "name": "SS ENTERPRISES",
+  "description": "SS ENTERPRISES — Premium Indian multi-category e-commerce marketplace. Everything You Need. All in One Place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
