@@ -369,6 +369,9 @@ export const CartPage: React.FC = () => {
                   <span className="font-semibold text-charcoal tabular-nums">₹{deliveryCharge}</span>
                 )}
               </div>
+              <p className="text-[11px] text-charcoal-soft bg-ivory px-2.5 py-1.5 rounded-lg border border-champagne/40">
+                Delivery charges apply based on distance from our dispatch hub.
+              </p>
 
               <div className="flex justify-between pt-3 text-sm font-bold text-charcoal border-t-2 border-champagne/50">
                 <span>Total Payable Amount</span>

@@ -508,17 +508,15 @@ export const CheckoutPage: React.FC = () => {
                 <h2 className="text-sm sm:text-base font-bold text-charcoal">
                   Select Payment Option
                 </h2>
-                <p className="text-[11px] text-charcoal-soft">All Indian payment gateways simulated</p>
+                <p className="text-[11px] text-charcoal-soft">Pay via UPI QR Scanner or Cash on Delivery (COD)</p>
               </div>
             </div>
 
             {/* Payment Method Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-2 gap-3">
               {[
-                { id: 'UPI', label: 'UPI & QR', icon: <QrCode className="w-4 h-4" />, enabled: paymentSettings.upiDetails.isEnabled },
-                { id: 'Card', label: 'Cards (RuPay)', icon: <CreditCard className="w-4 h-4" />, enabled: true },
-                { id: 'NetBanking', label: 'NetBanking & Transfer', icon: <Building className="w-4 h-4" />, enabled: paymentSettings.bankDetails.isEnabled },
-                { id: 'COD', label: 'Cash on Delivery', icon: <Banknote className="w-4 h-4" />, enabled: paymentSettings.codSettings.isEnabled },
+                { id: 'UPI', label: 'UPI QR Scanner', icon: <QrCode className="w-5 h-5" />, enabled: paymentSettings.upiDetails.isEnabled },
+                { id: 'COD', label: 'Cash on Delivery (COD)', icon: <Banknote className="w-5 h-5" />, enabled: paymentSettings.codSettings.isEnabled },
               ]
                 .filter((m) => m.enabled !== false)
                 .map((m) => (
@@ -808,6 +806,9 @@ export const CheckoutPage: React.FC = () => {
                   <span className="tabular-nums">₹{deliveryCharge}</span>
                 )}
               </div>
+              <p className="text-[11px] text-charcoal-soft/80 bg-ivory px-2.5 py-1.5 rounded-lg border border-champagne/40">
+                Note: Delivery charges apply based on distance from our dispatch hub.
+              </p>
               <div className="flex justify-between pt-2 border-t border-champagne/50 text-sm font-bold text-charcoal">
                 <span>Total Amount</span>
                 <span className="text-base text-gold-deep tabular-nums font-['Plus_Jakarta_Sans',sans-serif]">

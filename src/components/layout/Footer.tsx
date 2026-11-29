@@ -48,8 +48,8 @@ export const Footer: React.FC = () => {
               <Truck className="w-6 h-6 text-champagne" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-white">Free Express Shipping</h4>
-              <p className="text-xs text-ivory/60 mt-0.5">Available in Gurugram on orders above ₹499</p>
+              <h4 className="text-sm font-bold text-white">Distance-Based Shipping</h4>
+              <p className="text-xs text-ivory/60 mt-0.5">Delivery charges apply based on distance</p>
             </div>
           </div>
 
