@@ -177,8 +177,8 @@ export function seedDatabase() {
 
   // 3. Seed admin users (supports 2+ admin emails via ADMIN_EMAIL, ADMIN_EMAIL_2, or comma-separated ADMIN_EMAILS)
   const rawAdminEmails = [
-    process.env.ADMIN_EMAIL || 'admin@ssenterprises.in',
-    process.env.ADMIN_EMAIL_2 || '',
+    process.env.ADMIN_EMAIL || 'tareefansari1@gmail.com',
+    process.env.ADMIN_EMAIL_2 || 'sheziansari78@gmail.com',
     ...(process.env.ADMIN_EMAILS ? process.env.ADMIN_EMAILS.split(',') : []),
   ]
     .map((e) => e.trim().toLowerCase())
